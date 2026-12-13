@@ -5,7 +5,7 @@
     {% call fieldset("cat ~/wins.md") %}
       <!-- Beige/Sand/Light cabinet container matching the screenshot -->
       <div class="cabinet-container p-6 flex flex-col gap-6 shadow-md select-none relative font-sans text-black" id="trophy-cabinet-box">
-        
+
         <!-- Cabinet Header -->
         <div class="mb-4 select-none border-b border-gray-300 dark:border-neutral-800 pb-4">
           <h2 class="text-3xl font-bold font-sans text-neutral-800 dark:text-neutral-200 m-0">Trophy Case</h2>
@@ -16,12 +16,67 @@
 
         <!-- Grid container for shelves -->
         <div class="flex flex-col gap-10">
-          
+
+          <div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {% for photo, title, detail, alt in [
+                ("bjj-gold", "3-Time BJJ Gold Medalist", "Regional tournaments, 155 lb division", "Celebrating with teammates and gold medals at the Ontario Submission Series"),
+                ("varsity-wrestling", "Varsity Wrestling", "Carleton University", "Carleton wrestling team posing together in the gym"),
+                ("mark-motors-internship", "Mark Motors Group Internship", "Cloud Operations Intern", "Server racks and a laptop during my Mark Motors internship")
+              ] %}
+                <figure class="m-0 p-2 border border-gray-300 bg-white dark:bg-neutral-900">
+                  <a href="/assets/{{ photo }}.jpg" target="_blank" rel="noopener noreferrer"
+                     class="group block overflow-hidden" aria-label="Open full photo for {{ title }}">
+                    <img src="/assets/{{ photo }}.jpg" alt="{{ alt }}" decoding="async"
+                         class="w-full aspect-[3/4] object-cover transition-transform duration-200 group-hover:scale-[1.02]" />
+                  </a>
+                  <figcaption class="py-2 text-center">
+                    <div class="font-bold text-sm text-neutral-800 dark:text-neutral-100">{{ title }}</div>
+                    <div class="mt-1 text-xs text-neutral-600 dark:text-neutral-300">{{ detail }}</div>
+                  </figcaption>
+                </figure>
+              {% endfor %}
+            </div>
+            <div class="shelf-wood w-full mt-2"></div>
+          </div>
+
           <!-- Hackathons & Events -->
           <div class="flex flex-col gap-3">
             <div>
               <h3 class="text-lg font-bold text-neutral-800 dark:text-neutral-200 m-0">Hackathons &amp; Events</h3>
-              <p class="text-[11px] text-neutral-500 mt-1 mb-0">Participation and experiments, kept separate from awards.</p>
+            </div>
+            <div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 px-2 pb-1 items-end justify-items-center">
+                {% for project, event, color, summary, description in [
+                  ("SoundScape", "Hack the North 2024", "#2196F3", "Audio descriptions for people with visual impairments.", "Describes nearby surroundings aloud for people with visual impairments."),
+                  ("ParkPilot", "GTA Tech Sprint 2024", "#00BCD4", "Predictive parking using ML & live maps.", "Predictive parking availability using traffic data, ML models, and live maps."),
+                  ("StudySphere", "Ottawa Innovation 2023", "#FF9800", "Virtual study rooms with productivity analytics.", "Collaborative virtual study rooms with adaptive environments and productivity analytics.")
+                ] %}
+                  <div class="flex flex-col items-center gap-2">
+                    <svg viewBox="0 0 64 64" class="w-16 h-16 trophy-icon-color" style="--trophy-color: {{ color }};">
+                      <path d="M18 20 C10 20 10 32 18 32 v-12 z" fill="none" stroke="var(--trophy-color)" stroke-width="4" stroke-linecap="round"/>
+                      <path d="M46 20 C54 20 54 32 46 32 v-12 z" fill="none" stroke="var(--trophy-color)" stroke-width="4" stroke-linecap="round"/>
+                      <path d="M20 12 h24 v16 c0 6-4 10-12 10 s-12-4-12-10 z" fill="var(--trophy-color)"/>
+                      <path d="M29 38 h6 v10 h-6 z" fill="var(--trophy-color)"/>
+                      <path d="M22 48 h20 v6 h-20 z" fill="#3E2723"/>
+                      <path d="M18 54 h28 v4 h-28 z" fill="#212121"/>
+                    </svg>
+                    <div class="trophy-card w-44 sm:w-48 h-32 p-2.5 flex flex-col text-center hover-swap-container border border-gray-300 bg-white">
+                      <div class="font-bold text-xs text-neutral-800 dark:text-neutral-100 w-full leading-tight">{{ event }}</div>
+                      <div class="text-[9px] text-neutral-500 font-mono mt-1 leading-tight truncate w-full">{{ project }}</div>
+                      <div class="relative flex-1 mt-2">
+                        <div class="hover-swap-short text-[10px] text-neutral-500 leading-normal absolute inset-0">
+                          {{ summary }}
+                        </div>
+                        <div class="hover-swap-long text-[9.5px] text-neutral-600 dark:text-neutral-300 leading-snug absolute inset-0 overflow-y-auto pr-0.5">
+                          {{ description }}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+              <div class="shelf-wood w-full mt-2"></div>
             </div>
             <div class="w-full border border-gray-300 bg-white dark:bg-neutral-900 p-4 flex flex-col gap-2">
               <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
@@ -70,172 +125,14 @@
                 class="text-xs font-mono underline text-neutral-700 dark:text-neutral-200 w-fit"
               >AI Tinkerers ↗</a>
             </div>
+            <div class="shelf-wood w-full"></div>
           </div>
 
-          <!-- Shelf 1: Hackathon awards -->
+          <!-- Other milestones -->
           <div class="flex flex-col">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 px-2 pb-1 items-end justify-items-center">
-              <!-- SoundScape -->
-              <div class="flex flex-col items-center gap-2">
-                <svg viewBox="0 0 64 64" class="w-16 h-16 trophy-icon-color" style="--trophy-color: #2196F3;">
-                  <path d="M18 20 C10 20 10 32 18 32 v-12 z" fill="none" stroke="var(--trophy-color)" stroke-width="4" stroke-linecap="round"/>
-                  <path d="M46 20 C54 20 54 32 46 32 v-12 z" fill="none" stroke="var(--trophy-color)" stroke-width="4" stroke-linecap="round"/>
-                  <path d="M20 12 h24 v16 c0 6-4 10-12 10 s-12-4-12-10 z" fill="var(--trophy-color)"/>
-                  <path d="M29 38 h6 v10 h-6 z" fill="var(--trophy-color)"/>
-                  <path d="M22 48 h20 v6 h-20 z" fill="#3E2723"/>
-                  <path d="M18 54 h28 v4 h-28 z" fill="#212121"/>
-                </svg>
-                <div class="trophy-card w-44 sm:w-48 h-32 p-2.5 flex flex-col text-center hover-swap-container border border-gray-300 bg-white">
-                  <div class="font-bold text-xs text-neutral-800 dark:text-neutral-100 w-full leading-tight">Top 12 Finalist @ Hack the North 2024</div>
-                  <div class="text-[9px] text-neutral-500 font-mono mt-1 leading-tight truncate w-full">SoundScape</div>
-                  <div class="relative flex-1 mt-2">
-                    <div class="hover-swap-short text-[10px] text-neutral-500 leading-normal absolute inset-0">
-                      Audio descriptions for visually impaired.
-                    </div>
-                    <div class="hover-swap-long text-[9.5px] text-neutral-600 dark:text-neutral-300 leading-snug absolute inset-0 overflow-y-auto pr-0.5">
-                      Accessibility platform converting surroundings into intelligent audio descriptions for visually impaired users.
-                    </div>
-                  </div>
-                </div>
-              </div>
 
-              <!-- ParkPilot -->
-              <div class="flex flex-col items-center gap-2">
-                <svg viewBox="0 0 64 64" class="w-16 h-16 trophy-icon-color" style="--trophy-color: #00BCD4;">
-                  <path d="M18 20 C10 20 10 32 18 32 v-12 z" fill="none" stroke="var(--trophy-color)" stroke-width="4" stroke-linecap="round"/>
-                  <path d="M46 20 C54 20 54 32 46 32 v-12 z" fill="none" stroke="var(--trophy-color)" stroke-width="4" stroke-linecap="round"/>
-                  <path d="M20 12 h24 v16 c0 6-4 10-12 10 s-12-4-12-10 z" fill="var(--trophy-color)"/>
-                  <path d="M29 38 h6 v10 h-6 z" fill="var(--trophy-color)"/>
-                  <path d="M22 48 h20 v6 h-20 z" fill="#3E2723"/>
-                  <path d="M18 54 h28 v4 h-28 z" fill="#212121"/>
-                </svg>
-                <div class="trophy-card w-44 sm:w-48 h-32 p-2.5 flex flex-col text-center hover-swap-container border border-gray-300 bg-white">
-                  <div class="font-bold text-xs text-neutral-800 dark:text-neutral-100 w-full leading-tight">2nd Place Winner @ GTA Tech Sprint 2024</div>
-                  <div class="text-[9px] text-neutral-500 font-mono mt-1 leading-tight truncate w-full">ParkPilot</div>
-                  <div class="relative flex-1 mt-2">
-                    <div class="hover-swap-short text-[10px] text-neutral-500 leading-normal absolute inset-0">
-                      Predictive parking using ML & live maps.
-                    </div>
-                    <div class="hover-swap-long text-[9.5px] text-neutral-600 dark:text-neutral-300 leading-snug absolute inset-0 overflow-y-auto pr-0.5">
-                      Predictive parking availability using traffic data, ML models, and live maps. Won 2nd place, Smart Cities track.
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-            <div class="shelf-wood w-full mt-2"></div>
-          </div>
-
-          <!-- Shelf 2: Awards & experience -->
-          <div class="flex flex-col">
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 px-2 pb-1 items-end justify-items-center">
-              
-              <!-- Item 5: StudySphere -->
-              <div class="flex flex-col items-center gap-2">
-                <svg viewBox="0 0 64 64" class="w-16 h-16 trophy-icon-color" style="--trophy-color: #FF9800;">
-                  <path d="M18 20 C10 20 10 32 18 32 v-12 z" fill="none" stroke="var(--trophy-color)" stroke-width="4" stroke-linecap="round"/>
-                  <path d="M46 20 C54 20 54 32 46 32 v-12 z" fill="none" stroke="var(--trophy-color)" stroke-width="4" stroke-linecap="round"/>
-                  <path d="M20 12 h24 v16 c0 6-4 10-12 10 s-12-4-12-10 z" fill="var(--trophy-color)"/>
-                  <path d="M29 38 h6 v10 h-6 z" fill="var(--trophy-color)"/>
-                  <path d="M22 48 h20 v6 h-20 z" fill="#3E2723"/>
-                  <path d="M18 54 h28 v4 h-28 z" fill="#212121"/>
-                </svg>
-                <div class="trophy-card w-44 sm:w-48 h-32 p-2.5 flex flex-col text-center hover-swap-container border border-gray-300 bg-white">
-                  <div class="font-bold text-xs text-neutral-800 dark:text-neutral-100 w-full leading-tight">Judges' Choice @ Ottawa Innovation 2023</div>
-                  <div class="text-[9px] text-neutral-500 font-mono mt-1 leading-tight truncate w-full">StudySphere</div>
-                  <div class="relative flex-1 mt-2">
-                    <div class="hover-swap-short text-[10px] text-neutral-500 leading-normal absolute inset-0">
-                      Virtual study rooms with productivity analytics.
-                    </div>
-                    <div class="hover-swap-long text-[9.5px] text-neutral-600 dark:text-neutral-300 leading-snug absolute inset-0 overflow-y-auto pr-0.5">
-                      Collaborative virtual study rooms with adaptive environments and productivity analytics. Won Judges' Choice Award.
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Item 6: BudgetBuddy -->
-              <div class="flex flex-col items-center gap-2">
-                <svg viewBox="0 0 64 64" class="w-16 h-16 trophy-icon-color" style="--trophy-color: #9C27B0;">
-                  <path d="M18 20 C10 20 10 32 18 32 v-12 z" fill="none" stroke="var(--trophy-color)" stroke-width="4" stroke-linecap="round"/>
-                  <path d="M46 20 C54 20 54 32 46 32 v-12 z" fill="none" stroke="var(--trophy-color)" stroke-width="4" stroke-linecap="round"/>
-                  <path d="M20 12 h24 v16 c0 6-4 10-12 10 s-12-4-12-10 z" fill="var(--trophy-color)"/>
-                  <path d="M29 38 h6 v10 h-6 z" fill="var(--trophy-color)"/>
-                  <path d="M22 48 h20 v6 h-20 z" fill="#3E2723"/>
-                  <path d="M18 54 h28 v4 h-28 z" fill="#212121"/>
-                </svg>
-                <div class="trophy-card w-44 sm:w-48 h-32 p-2.5 flex flex-col text-center hover-swap-container border border-gray-300 bg-white">
-                  <div class="font-bold text-xs text-neutral-800 dark:text-neutral-100 w-full leading-tight">Best Student Impact @ MontHacks 2023</div>
-                  <div class="text-[9px] text-neutral-500 font-mono mt-1 leading-tight truncate w-full">BudgetBuddy</div>
-                  <div class="relative flex-1 mt-2">
-                    <div class="hover-swap-short text-[10px] text-neutral-500 leading-normal absolute inset-0">
-                      AI financial coaching for students.
-                    </div>
-                    <div class="hover-swap-long text-[9.5px] text-neutral-600 dark:text-neutral-300 leading-snug absolute inset-0 overflow-y-auto pr-0.5">
-                      AI financial coaching for students managing spending, savings, and tuition planning. Best Student Impact project.
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Item 7: PhishGuard -->
-              <div class="flex flex-col items-center gap-2">
-                <svg viewBox="0 0 64 64" class="w-16 h-16 trophy-icon-color" style="--trophy-color: #4CAF50;">
-                  <path d="M18 20 C10 20 10 32 18 32 v-12 z" fill="none" stroke="var(--trophy-color)" stroke-width="4" stroke-linecap="round"/>
-                  <path d="M46 20 C54 20 54 32 46 32 v-12 z" fill="none" stroke="var(--trophy-color)" stroke-width="4" stroke-linecap="round"/>
-                  <path d="M20 12 h24 v16 c0 6-4 10-12 10 s-12-4-12-10 z" fill="var(--trophy-color)"/>
-                  <path d="M29 38 h6 v10 h-6 z" fill="var(--trophy-color)"/>
-                  <path d="M22 48 h20 v6 h-20 z" fill="#3E2723"/>
-                  <path d="M18 54 h28 v4 h-28 z" fill="#212121"/>
-                </svg>
-                <div class="trophy-card w-44 sm:w-48 h-32 p-2.5 flex flex-col text-center hover-swap-container border border-gray-300 bg-white">
-                  <div class="font-bold text-xs text-neutral-800 dark:text-neutral-100 w-full leading-tight">Cybersecurity Prize @ Capital Cyber 2023</div>
-                  <div class="text-[9px] text-neutral-500 font-mono mt-1 leading-tight truncate w-full">PhishGuard</div>
-                  <div class="relative flex-1 mt-2">
-                    <div class="hover-swap-short text-[10px] text-neutral-500 leading-normal absolute inset-0">
-                      Browser extension detecting phishing.
-                    </div>
-                    <div class="hover-swap-long text-[9.5px] text-neutral-600 dark:text-neutral-300 leading-snug absolute inset-0 overflow-y-auto pr-0.5">
-                      Browser extension detecting phishing attempts and explaining threats in plain language. Cybersecurity Innovation Prize.
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Mark Motors Group internship -->
-              <div class="flex flex-col items-center gap-2">
-                <svg viewBox="0 0 64 64" class="w-16 h-16 trophy-icon-color" style="--trophy-color: #FFD54F;">
-                  <path d="M18 20 C10 20 10 32 18 32 v-12 z" fill="none" stroke="var(--trophy-color)" stroke-width="4" stroke-linecap="round"/>
-                  <path d="M46 20 C54 20 54 32 46 32 v-12 z" fill="none" stroke="var(--trophy-color)" stroke-width="4" stroke-linecap="round"/>
-                  <path d="M20 12 h24 v16 c0 6-4 10-12 10 s-12-4-12-10 z" fill="var(--trophy-color)"/>
-                  <path d="M29 38 h6 v10 h-6 z" fill="var(--trophy-color)"/>
-                  <path d="M22 48 h20 v6 h-20 z" fill="#3E2723"/>
-                  <path d="M18 54 h28 v4 h-28 z" fill="#212121"/>
-                </svg>
-                <div class="trophy-card w-44 sm:w-48 h-32 p-2.5 flex flex-col text-center hover-swap-container border border-gray-300 bg-white">
-                  <div class="font-bold text-xs text-neutral-800 dark:text-neutral-100 truncate w-full">Mark Motors Group Internship</div>
-                  <div class="text-[9px] text-neutral-500 font-mono mt-0.5 leading-tight truncate w-full">Mark Motors Group — Cloud Operations Intern</div>
-                  <div class="relative flex-1 mt-2">
-                    <div class="hover-swap-short text-[10px] text-neutral-500 leading-normal absolute inset-0">
-                      Cloud infrastructure and IT operations.
-                    </div>
-                    <div class="hover-swap-long text-[9.5px] text-neutral-600 dark:text-neutral-300 leading-snug absolute inset-0 overflow-y-auto pr-0.5">
-                      Cloud Operations Intern at Mark Motors Group, supporting Microsoft Azure, identity administration, automation, infrastructure, and IT operations.
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-            <div class="shelf-wood w-full mt-2"></div>
-          </div>
-
-          <!-- Shelf 3: Athletics & Motorcycle builder -->
-          <div class="flex flex-col">
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 px-2 pb-1 items-end justify-items-center">
-              
-              <!-- Item 9: BJJ Purple Belt -->
+              <!-- BJJ Purple Belt -->
               <div class="flex flex-col items-center gap-2">
                 <svg viewBox="0 0 64 64" class="w-16 h-16 trophy-icon-color" style="--trophy-color: #6A1B9A;">
                   <path d="M18 20 C10 20 10 32 18 32 v-12 z" fill="none" stroke="var(--trophy-color)" stroke-width="4" stroke-linecap="round"/>
@@ -259,55 +156,7 @@
                 </div>
               </div>
 
-              <!-- Item 10: Varsity Wrestling -->
-              <div class="flex flex-col items-center gap-2">
-                <svg viewBox="0 0 64 64" class="w-16 h-16 trophy-icon-color" style="--trophy-color: #2196F3;">
-                  <path d="M18 20 C10 20 10 32 18 32 v-12 z" fill="none" stroke="var(--trophy-color)" stroke-width="4" stroke-linecap="round"/>
-                  <path d="M46 20 C54 20 54 32 46 32 v-12 z" fill="none" stroke="var(--trophy-color)" stroke-width="4" stroke-linecap="round"/>
-                  <path d="M20 12 h24 v16 c0 6-4 10-12 10 s-12-4-12-10 z" fill="var(--trophy-color)"/>
-                  <path d="M29 38 h6 v10 h-6 z" fill="var(--trophy-color)"/>
-                  <path d="M22 48 h20 v6 h-20 z" fill="#3E2723"/>
-                  <path d="M18 54 h28 v4 h-28 z" fill="#212121"/>
-                </svg>
-                <div class="trophy-card w-44 sm:w-48 h-32 p-2.5 flex flex-col text-center hover-swap-container border border-gray-300 bg-white">
-                  <div class="font-bold text-xs text-neutral-800 dark:text-neutral-100 truncate w-full">Varsity Wrestling</div>
-                  <div class="text-[9px] text-neutral-500 font-mono mt-0.5 leading-tight truncate w-full">Carleton Athletics - Team Member</div>
-                  <div class="relative flex-1 mt-2">
-                    <div class="hover-swap-short text-[10px] text-neutral-500 leading-normal absolute inset-0">
-                      Carleton varsity wrestling athlete.
-                    </div>
-                    <div class="hover-swap-long text-[9.5px] text-neutral-600 dark:text-neutral-300 leading-snug absolute inset-0 overflow-y-auto pr-0.5">
-                      Trained with the Carleton varsity wrestling program, focusing on high conditioning, strength, and takedowns.
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Item 11: 3-Time Gold Medalist -->
-              <div class="flex flex-col items-center gap-2">
-                <svg viewBox="0 0 64 64" class="w-16 h-16 trophy-icon-color" style="--trophy-color: #FFD54F;">
-                  <path d="M18 20 C10 20 10 32 18 32 v-12 z" fill="none" stroke="var(--trophy-color)" stroke-width="4" stroke-linecap="round"/>
-                  <path d="M46 20 C54 20 54 32 46 32 v-12 z" fill="none" stroke="var(--trophy-color)" stroke-width="4" stroke-linecap="round"/>
-                  <path d="M20 12 h24 v16 c0 6-4 10-12 10 s-12-4-12-10 z" fill="var(--trophy-color)"/>
-                  <path d="M29 38 h6 v10 h-6 z" fill="var(--trophy-color)"/>
-                  <path d="M22 48 h20 v6 h-20 z" fill="#3E2723"/>
-                  <path d="M18 54 h28 v4 h-28 z" fill="#212121"/>
-                </svg>
-                <div class="trophy-card w-44 sm:w-48 h-32 p-2.5 flex flex-col text-center hover-swap-container border border-gray-300 bg-white">
-                  <div class="font-bold text-xs text-neutral-800 dark:text-neutral-100 truncate w-full">3-Time Gold Medalist</div>
-                  <div class="text-[9px] text-neutral-500 font-mono mt-0.5 leading-tight truncate w-full">Regional BJJ - 155lb Champion</div>
-                  <div class="relative flex-1 mt-2">
-                    <div class="hover-swap-short text-[10px] text-neutral-500 leading-normal absolute inset-0">
-                      Gold medals at regional 155lb class.
-                    </div>
-                    <div class="hover-swap-long text-[9.5px] text-neutral-600 dark:text-neutral-300 leading-snug absolute inset-0 overflow-y-auto pr-0.5">
-                      Three-time gold medal placement at the 155lb lightweight division in regional Brazilian Jiu-Jitsu tournaments.
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Item 12: Motorcycle Builder -->
+              <!-- Motorcycle Builder -->
               <div class="flex flex-col items-center gap-2">
                 <svg viewBox="0 0 64 64" class="w-16 h-16 trophy-icon-color" style="--trophy-color: #A1887F;">
                   <path d="M18 20 C10 20 10 32 18 32 v-12 z" fill="none" stroke="var(--trophy-color)" stroke-width="4" stroke-linecap="round"/>
