@@ -12,7 +12,16 @@ The annoying thing about trying to answer that question with a security camera i
 
 I got the idea for LotTrace working in dealership IT. The camera records an entire afternoon. The person at the service desk needs about five seconds of it. They might remember half the plate or which exit the car usually goes through. Either way, someone ends up dragging a slider back and forth through hours of video.
 
-I’d been working on a tool for searching drone footage. You gave it a video and a description of what you wanted to find. For LotTrace I flipped the order. I wanted to be able to process a recording on Monday and ask about a particular car on Friday, without having to run the models all over again.
+## From drone footage to the dealership
+
+Karim Yassine and I built [AI In The Sky](https://ottawa.aitinkerers.org/hackathons/h_9NNfQiNK5UQ/entries/ht_CyPEtgRyRbY) at the AI Tinkerers *Agents, Everywhere* Global Hackathon in Ottawa. We used YOLO11 to find people in drone footage, then tracked them across frames and compared their clothing to a search description.
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-2">
+  <a href="/assets/lottrace/event.webp"><img class="m-0" src="/assets/lottrace/event.webp" alt="Karim and me sitting together under the Agents, Everywhere projection in Ottawa" /></a>
+  <a href="/assets/lottrace/workspace.webp"><img class="m-0" src="/assets/lottrace/workspace.webp" alt="Our hackathon workspace with two laptops, a small drone and its controller" /></a>
+</div>
+
+With the drone, we knew who we were looking for before we ran the search. At the dealership, I wanted to process a recording on Monday and ask about a particular car on Friday without running the models all over again.
 
 ## Starting with half a plate
 
@@ -75,13 +84,17 @@ Of the 40 mistakes, the cutoff caught 35 and sent them to review along with 71 c
 
 The [benchmark report](https://github.com/mikhail0777/AI_InTheStudio/blob/main/docs/LOTTRACE_READABLE_PLATE_BENCHMARK.md) covers the split and overlap checks. Every test image started with a plate already in view and cropped. The test says nothing about how many cars I missed at the gate.
 
-## Training a character detector
+## Training YOLO11n to read a plate
 
 In a [separate experiment](https://github.com/mikhail0777/AI_InTheStudio/blob/main/docs/LOTTRACE_EXTERNAL_DATA_TRAINING_REPORT.md) I trained YOLO11n to detect individual letters and digits. I had boxes for 36 character classes, but some filenames contained several plausible plate strings. I sorted the boxes from left to right and kept single-row examples where the resulting text agreed with a token in the filename.
 
 I split by plate string so another photo of the same plate couldn’t turn up in a different split. That left 1,307 training images, 159 for validation and just 37 for testing. The filter also made the problem easier by throwing out ambiguous examples.
 
 I trained for 30 epochs at 320 pixels on CPU, then fine-tuned the best checkpoint for another 15 at 640. Small rotations and translations made sense. Horizontal flips would have taught the model to read backwards.
+
+The model gives me a box and a class for each character. To score a whole plate, I sort the predicted boxes from left to right and join their labels. A perfectly placed box around an 8 still costs me the entire plate if the model calls it a B.
+
+I picked the confidence cutoff on the validation set, then kept it fixed for testing. At 640 pixels that cutoff was 0.50. The model read 131 of the 159 validation plates exactly.
 
 Validation recall for character boxes went from 92.38% to 95.27%. On the held-out plates, though, I went from 21 correct strings to 22. Doubling the input resolution bought me **one more plate** on that test. I’d want a much larger sample before deciding the extra computation was worth it.
 
@@ -107,18 +120,3 @@ I keep the frames and clips on the local filesystem and use SQLite to look up si
 The original OCR candidates live in `plate_ocr_observations`, and review changes go into `sighting_revisions`. That lets me go back and see why a match was accepted even after someone corrects it.
 
 [![Range Rover history showing two arrivals, an inspection and links to the original evidence](/assets/lottrace/history.webp)](/assets/lottrace/history.webp)
-
-## AI Tinkerers — Agents, Everywhere Global Hackathon
-
-If you look next to the laptops in our hackathon photo, you can spot a small drone and its controller. The question I carried over from searching drone footage to LotTrace was how to get from a description of something in a video to the few seconds worth watching.
-
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-2">
-  <a href="/assets/lottrace/workspace.webp"><img class="m-0" src="/assets/lottrace/workspace.webp" alt="My teammate and me working at laptops with a small drone and controller on the table" /></a>
-  <a href="/assets/lottrace/event.webp"><img class="m-0" src="/assets/lottrace/event.webp" alt="Two participants seated beneath the Agents, Everywhere Global Hackathon projection" /></a>
-</div>
-
-## The test I still want to run
-
-I’d start with a full shift of dealership footage and have someone mark every crossing before looking at LotTrace’s output. I’d keep all views of the same visit together, hold out entire cameras and count missed crossings, duplicate events, wrong plates and how often someone had to step in.
-
-Then I’d run the same recordings twice, once using just the best frame and once with consensus. Two frames a second apart can share exactly the same glare. I want to know how often that second vote actually fixes a mistake, and how often it just makes me more confident in it.
