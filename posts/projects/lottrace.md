@@ -10,13 +10,17 @@ order: 0
 
 The annoying thing about trying to answer that question with a security camera is that the first thing you have to do is pick a time.
 
-At a dealership you might know the car, remember part of the plate and have a pretty good idea which exit it went through. That still leaves you dragging a slider back and forth through an afternoon of footage.
+I got the idea for LotTrace working in dealership IT. The camera records an entire afternoon. The person at the service desk needs about five seconds of it. They might remember half the plate or which exit the car usually goes through. Either way, someone ends up dragging a slider back and forth through hours of video.
 
 I’d been working on a tool for searching drone footage. You gave it a video and a description of what you wanted to find. For LotTrace I flipped the order. I wanted to be able to process a recording on Monday and ask about a particular car on Friday, without having to run the models all over again.
 
-In the example above, the Range Rover is at the main entrance at 08:14. Search for just the first four characters of its plate and you get seven sightings, including a Volkswagen and a BMW. The row I’m interested in is at the top, at the main exit at 18:28. I can open that frame and check the rest of the plate myself.
+## Starting with half a plate
 
-[![A search for KJ72 returns seven sightings across several vehicles, with the selected arrival shown on the right](/assets/lottrace/search.webp)](/assets/lottrace/search.webp)
+The Range Rover above came through the main entrance at 08:14. Suppose all I can make out on the plate is **KJ72**. In the sample data that gets me seven sightings, including a Volkswagen and a BMW. I can narrow those down to departures at the main exit.
+
+[![LotTrace search with camera and movement filters and a preview of the Range Rover at the entrance](/assets/lottrace/search.webp)](/assets/lottrace/search.webp)
+
+The top row shows the departure at 18:28. The preview on the right is still showing the morning arrival. I can open the departure and compare the two frames. If glare hides the last letter, I want to see that gap before I decide whether both sightings belong in the same history.
 
 *I used LotTrace’s sample records and generated camera images for these screenshots. Click a search result, dashboard or timeline image to enlarge it.*
 
@@ -30,7 +34,7 @@ Instead, when I import a recording I can tell LotTrace which camera it came from
 
 [![Sample dashboard separating arrivals and departures from sightings awaiting review](/assets/lottrace/overview.webp)](/assets/lottrace/overview.webp)
 
-The React and TypeScript frontend talks to a local Python backend over FastAPI. The backend creates a session for the recording and scans for vehicles without a target plate.
+The React and TypeScript frontend talks to a local Python backend over FastAPI. The backend creates a session for the recording and uses OpenCV to sample frames. I can start the scan without a target plate.
 
 ```text
 Recording + camera settings
@@ -98,7 +102,7 @@ For [exact consensus](https://github.com/mikhail0777/AI_InTheStudio/blob/main/ba
 
 ## Looking up the car a week later
 
-I use SQLite to keep the history across recordings. The `vehicle_sightings` table has indexes for plate and time. I store what the operator searched for separately from what the camera saw. Otherwise, searching for a plate and getting a near match could put the very string I was looking for into the car’s history.
+I keep the frames and clips on the local filesystem and use SQLite to look up sightings across recordings. The `vehicle_sightings` table has indexes for plate and time. I store what the operator searched for separately from what the camera saw. Otherwise, searching for a plate and getting a near match could put the very string I was looking for into the car’s history.
 
 The original OCR candidates live in `plate_ocr_observations`, and review changes go into `sighting_revisions`. That lets me go back and see why a match was accepted even after someone corrects it.
 
@@ -106,11 +110,11 @@ The original OCR candidates live in `plate_ocr_observations`, and review changes
 
 ## AI Tinkerers — Agents, Everywhere Global Hackathon
 
-I also took part in AI Tinkerers’ *Agents, Everywhere* hackathon. These are two photos from the day, one of the workspace and one of us taking a break with the controllers.
+If you look next to the laptops in our hackathon photo, you can spot a small drone and its controller. The question I carried over from searching drone footage to LotTrace was how to get from a description of something in a video to the few seconds worth watching.
 
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-2">
-  <a href="/assets/ai-tinkerers-workspace.jpg"><img class="m-0" src="/assets/ai-tinkerers-workspace.jpg" alt="Laptop, camera and ring light set up beside the hackathon workspace" /></a>
-  <a href="/assets/ai-tinkerers-agents-everywhere.jpg"><img class="m-0" src="/assets/ai-tinkerers-agents-everywhere.jpg" alt="Two participants seated beneath the Agents, Everywhere Global Hackathon projection" /></a>
+  <a href="/assets/lottrace/workspace.webp"><img class="m-0" src="/assets/lottrace/workspace.webp" alt="My teammate and me working at laptops with a small drone and controller on the table" /></a>
+  <a href="/assets/lottrace/event.webp"><img class="m-0" src="/assets/lottrace/event.webp" alt="Two participants seated beneath the Agents, Everywhere Global Hackathon projection" /></a>
 </div>
 
 ## The test I still want to run
