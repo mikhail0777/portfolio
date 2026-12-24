@@ -8,7 +8,7 @@
           <img
             class="object-cover object-left-top w-full aspect-[3/2]"
             src="{{ post.coverImage }}"
-            alt="Image for {{ post.title }}"
+            alt="{{ post.coverAlt|default('Image for ' ~ post.title) }}"
           />
         </div>
         <div class="px-6 py-4 flex-1">

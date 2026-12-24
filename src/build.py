@@ -11,7 +11,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 first_name = "Mikhail"
 last_name = "Simanian"
 name = f"{first_name} {last_name}"
-domain = "github.com/mikhail0777"
+domain = "mkhl.dev"
 generic_username = "mikhail0777"
 twitter_username = f"@{generic_username}"
 url = f"https://{domain}"  # for opengraph
