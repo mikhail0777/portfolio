@@ -14,9 +14,11 @@ I got the idea for LotTrace working in dealership IT. The camera records an enti
 
 ## From drone footage to the dealership
 
-Karim Yassine and I built [AI In The Sky](https://ottawa.aitinkerers.org/hackathons/h_9NNfQiNK5UQ/entries/ht_CyPEtgRyRbY) at the AI Tinkerers *Agents, Everywhere* Global Hackathon in Ottawa. We used YOLO11 to find people in drone footage, then tracked them across frames and compared their clothing to a search description.
+Karim Yassine and I won **Best Agentic AI Program** for [AI In The Sky](https://ottawa.aitinkerers.org/hackathons/h_9NNfQiNK5UQ/entries/ht_CyPEtgRyRbY) at the AI Tinkerers *Agents, Everywhere* Global Hackathon in Ottawa.
 
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-2">
+We used YOLO11 to find people in drone footage, then tracked them across frames and compared their clothing to a search description.
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:396px;margin:1.5em auto">
   <a href="/assets/lottrace/event.webp"><img class="m-0" src="/assets/lottrace/event.webp" alt="Karim and me sitting together under the Agents, Everywhere projection in Ottawa" /></a>
   <a href="/assets/lottrace/workspace.webp"><img class="m-0" src="/assets/lottrace/workspace.webp" alt="Our hackathon workspace with two laptops, a small drone and its controller" /></a>
 </div>
